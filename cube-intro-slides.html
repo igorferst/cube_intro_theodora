@@ -79,6 +79,22 @@
   .stroke.thin { stroke-width: 1.6; }
   .stroke.red { stroke: #c0392b; }
   svg path { stroke-linecap: round; stroke-linejoin: round; }
+
+  @page { size: landscape; margin: 0; }
+  @media print {
+    html, body { overflow: visible; height: auto; }
+    .pager, .hint { display: none !important; }
+    .slide {
+      display: flex !important;
+      position: relative;
+      inset: auto;
+      width: 100vw;
+      height: 100vh;
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+  }
 </style>
 </head>
 <body>
